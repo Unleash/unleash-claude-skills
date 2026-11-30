@@ -1,6 +1,6 @@
 # FeatureOps — `/unleash:featureops`
 
-A skill in the [Unleash plugin for Claude Code and Devin](https://github.com/Unleash/unleash-claude-skills). It brings [FeatureOps](https://featureops.io) — the discipline of controlling software behavior at runtime — into your coding agent: evaluate changes for risk, create flags with consistent naming, wrap code behind flags, plan progressive rollouts, and clean up stale flags.
+A skill in the [Unleash plugin for Claude Code, Devin and Antigravity](https://github.com/Unleash/unleash-claude-skills). It brings [FeatureOps](https://featureops.io) — the discipline of controlling software behavior at runtime — into your coding agent: evaluate changes for risk, create flags with consistent naming, wrap code behind flags, plan progressive rollouts, and clean up stale flags.
 
 This skill ships as a **customizable template**: the defaults work out of the box, and you tailor them to your team by writing a policy override file — no editing the skill. See [Customize for your team](#customize-for-your-team).
 
@@ -23,7 +23,7 @@ Install it with the plugin (`/plugin install unleash@unleash-marketplace`) or st
 
 ## Use it
 
-The skill activates automatically when you talk about feature flags, rollouts, kill-switches, experiments, or Unleash — or invoke it directly with `/unleash:featureops`. Typical prompts:
+The skill activates automatically when you talk about feature flags, rollouts, kill-switches, experiments, or Unleash — or invoke it directly with `/unleash:featureops` (`/featureops` in Antigravity). Typical prompts:
 
 - *"Should this checkout change be behind a feature flag?"*
 - *"Create a release flag for the new search ranking and wrap the endpoint."*

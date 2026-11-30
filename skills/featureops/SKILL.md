@@ -18,7 +18,7 @@ export UNLEASH_BASE_URL=https://your-instance.getunleash.io
 export UNLEASH_PAT=your-personal-access-token
 ```
 
-In Devin Cloud, enter them when you connect the plugin's `unleash` server in Customize → MCPs. On any other install, connect the server yourself (see <https://github.com/Unleash/unleash-claude-skills>). If the Unleash tools are missing, tell the user to finish setup and stop rather than guessing flag state. Deciding, wrapping and removing work on the code alone and still apply.
+In Devin Cloud, enter them when you connect the plugin's `unleash` server in Customize → MCPs. In Antigravity, the plugin asks for them when the user turns it on (Customizations → Installed in the app, `/plugin` in the CLI). On any other install, connect the server yourself (see <https://github.com/Unleash/unleash-claude-skills>). If the Unleash tools are missing, tell the user to finish setup and stop rather than guessing flag state. Deciding, wrapping and removing work on the code alone and still apply.
 
 ## Active policy
 
@@ -68,7 +68,7 @@ The references describe what to do in Unleash; these are the tools that do it.
 
 `release`, `kill_switch` and `experiment` create a flag that doesn't exist yet, with its type's defaults and no description. Follow step 2 before calling them with a new name, and create a new flag with `manage_flag` first so it gets the policy's type and a description.
 
-The read-only tools (`search`, `inspect`, `evaluate`, `audit`, `docs`) are pre-approved in `allowed-tools` under two names each, because the prefix depends on how the server was registered: `mcp__unleash__*` for a server named `unleash` (the Devin plugin, or a standalone install), and `mcp__plugin_unleash_mcp__*` for the Claude Code plugin. Reading files in this skill's own directory is pre-approved too, so loading the defaults and references doesn't prompt. The write tools are never pre-approved. On agents that ignore `allowed-tools`, still never run a write tool without the user's confirmation.
+The read-only tools (`search`, `inspect`, `evaluate`, `audit`, `docs`) are pre-approved in `allowed-tools` under two names each, because the prefix depends on how the server was registered: `mcp__unleash__*` for a server named `unleash` (the Devin plugin, or a standalone install), and `mcp__plugin_unleash_mcp__*` for the Claude Code plugin. Reading files in this skill's own directory is pre-approved too, so loading the defaults and references doesn't prompt. The write tools are never pre-approved. In Antigravity the plugin's server is named `unleash_mcp` and nothing is pre-approved, so each tool call may ask the user first. On agents that ignore `allowed-tools`, still never run a write tool without the user's confirmation.
 
 ## Migrations
 

@@ -1,6 +1,6 @@
 # Migrate GitLab Feature Flags to Unleash (v8+) — `/unleash:migrate-gitlab-flags`
 
-A skill in the [Unleash plugin for Claude Code and Devin](https://github.com/Unleash/unleash-claude-skills) that migrates a codebase from **GitLab Feature Flags** (GitLab's Unleash-compatible legacy client API) to a modern **Unleash v8** server. The skill inventories flags and strategies, maps GitLab constructs to Unleash equivalents, provisions the definitions, rewrites the SDK wiring with a minimal diff, and proves behavior parity against a before-state oracle.
+A skill in the [Unleash plugin for Claude Code, Devin and Antigravity](https://github.com/Unleash/unleash-claude-skills) that migrates a codebase from **GitLab Feature Flags** (GitLab's Unleash-compatible legacy client API) to a modern **Unleash v8** server. The skill inventories flags and strategies, maps GitLab constructs to Unleash equivalents, provisions the definitions, rewrites the SDK wiring with a minimal diff, and proves behavior parity against a before-state oracle.
 
 ## Install
 
@@ -23,8 +23,8 @@ The skill is self-contained; no other files are required. A standalone copy can'
 Manual only (`disable-model-invocation: true`) — it rewrites code and provisions server state, so it never auto-triggers:
 
 ```text
-/unleash:migrate-gitlab-flags <path-to-app-or-repo>   # plugin install
-/migrate-gitlab-flags <path-to-app-or-repo>           # standalone skill
+/unleash:migrate-gitlab-flags <path-to-app-or-repo>   # Claude Code or Devin plugin
+/migrate-gitlab-flags <path-to-app-or-repo>           # Antigravity plugin, or a standalone skill
 ```
 
 ## Requirements
