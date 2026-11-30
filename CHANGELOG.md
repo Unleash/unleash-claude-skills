@@ -6,7 +6,7 @@ All notable changes to the `unleash` plugin. Versions follow [Semantic Versionin
 
 ### Added
 
-- Google Antigravity support. `.antigravity-plugin/plugin.json` makes this repository an Antigravity plugin for the Antigravity App, CLI and IDE, and supplies the Antigravity Marketplace card: description, starter prompts and a logo with the transparent margin Antigravity asks for (`assets/logo-padded.png`). Antigravity loads both skills from `skills/` as `/featureops` and `/migrate-gitlab-flags`.
+- Google Antigravity support. `.antigravity-plugin/plugin.json` makes this repository an Antigravity plugin for the Antigravity App, CLI and IDE, and supplies the Antigravity Marketplace card: description, starter prompts and a logo with the transparent margin Antigravity asks for (`assets/logo-padded.png`). Antigravity loads both skills from `skills/` as `/unleash:featureops` and `/unleash:migrate-gitlab-flags`, the same commands as in Claude Code and Devin.
 - `mcp_config.json`: the local MCP server for Antigravity, which names it `unleash_mcp`. It declares `UNLEASH_BASE_URL` and `UNLEASH_PAT` as variables, so the plugin installs turned off and Antigravity asks for both values when you turn it on. Claude Code and Devin don't read this file, and Antigravity doesn't read `.mcp.json`.
 - `.antigravity-plugin/README.md`: the plugin page Antigravity shows, with setup steps and allow rules for the read-only tools.
 - README: a "Use with Antigravity" section covering install, credentials and tool approvals.

@@ -23,8 +23,8 @@ The skill is self-contained; no other files are required. A standalone copy can'
 Manual only (`disable-model-invocation: true`) — it rewrites code and provisions server state, so it never auto-triggers:
 
 ```text
-/unleash:migrate-gitlab-flags <path-to-app-or-repo>   # Claude Code or Devin plugin
-/migrate-gitlab-flags <path-to-app-or-repo>           # Antigravity plugin, or a standalone skill
+/unleash:migrate-gitlab-flags <path-to-app-or-repo>   # plugin install
+/migrate-gitlab-flags <path-to-app-or-repo>           # standalone skill
 ```
 
 ## Requirements

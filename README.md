@@ -8,7 +8,7 @@ The same plugin also installs in Devin and Google Antigravity: see [Use with Dev
 
 ## Skills
 
-All skills install together under the `unleash` plugin, are invoked as `/unleash:<skill>` (`/<skill>` in Antigravity), and share one Unleash MCP server connection.
+All skills install together under the `unleash` plugin, are invoked as `/unleash:<skill>`, and share one Unleash MCP server connection.
 
 | Skill | Invoke | What it does |
 |---|---|---|
@@ -168,7 +168,7 @@ The Devin CLI also imports MCP servers from Claude Code and Cursor configs, so a
 
 ## Use with Antigravity
 
-[Google Antigravity](https://antigravity.google) installs this repository as a plugin too. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json), loads both skills as `/featureops` and `/migrate-gitlab-flags` (Antigravity doesn't prefix skill commands with the plugin name), and registers the **local** MCP server from [`mcp_config.json`](mcp_config.json) under the name `unleash_mcp`. Antigravity doesn't load `.mcp.json`. The Antigravity App, the Antigravity CLI and the Antigravity IDE share installed plugins, so one install covers all three.
+[Google Antigravity](https://antigravity.google) installs this repository as a plugin too. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json), loads both skills (`/unleash:featureops` and `/unleash:migrate-gitlab-flags`), and registers the **local** MCP server from [`mcp_config.json`](mcp_config.json) under the name `unleash_mcp`. Antigravity doesn't load `.mcp.json`. The Antigravity App, the Antigravity CLI and the Antigravity IDE share installed plugins, so one install covers all three.
 
 The server runs through `npx` and needs Node.js 24 or later on your machine.
 
@@ -209,7 +209,7 @@ Don't allow the write tools (`release`, `kill_switch`, `experiment`, `manage_fla
 
 ## Using the skills
 
-Once installed, a skill activates automatically when relevant, or you invoke it directly as `/unleash:<skill>` (`/<skill>` in Antigravity). In Claude Code and Devin, read-only MCP tools are pre-approved while a skill is active; in Antigravity, add the allow rules in [Allow the read-only tools](#allow-the-read-only-tools). Write operations always prompt for confirmation.
+Once installed, a skill activates automatically when relevant, or you invoke it directly as `/unleash:<skill>`. In Claude Code and Devin, read-only MCP tools are pre-approved while a skill is active; in Antigravity, add the allow rules in [Allow the read-only tools](#allow-the-read-only-tools). Write operations always prompt for confirmation.
 
 Each skill documents its own workflow, prompts, and customization in its README:
 
@@ -220,7 +220,7 @@ Each skill documents its own workflow, prompts, and customization in its README:
 
 The plugin auto-discovers every skill under `skills/` (the marketplace entry scans `./skills/`), so adding one needs no manifest edits:
 
-1. Create `skills/<name>/SKILL.md` with frontmatter `name: <name>` — it becomes `/unleash:<name>` (`/<name>` in Antigravity). The `name` must match the folder name, and Antigravity's validator warns about a `SKILL.md` body over 24 KB. (Names can't contain "claude"/"anthropic".)
+1. Create `skills/<name>/SKILL.md` with frontmatter `name: <name>` — it becomes `/unleash:<name>`. The `name` must match the folder name, and Antigravity's validator warns about a `SKILL.md` body over 24 KB. (Names can't contain "claude"/"anthropic".)
 2. Add any `references/*.md` files and, for human docs, a `skills/<name>/README.md` (use `skills/featureops/` as the template).
 3. Pre-approve read-only MCP tools in the skill's `allowed-tools` using **both** prefixes — `mcp__unleash__<tool>` (standalone installs and the Devin plugin) and `mcp__plugin_unleash_mcp__<tool>` (the Claude Code plugin). Never pre-approve write tools. Also add `Read(/${CLAUDE_SKILL_DIR}/**)` so the skill can read its own references without a prompt; the leading `/` makes the rule absolute. Don't inline files from `${CLAUDE_SKILL_DIR}` with `` !`cat …` ``: Claude Code only lets an injected `cat` read the session's working directories, and an installed plugin sits outside them, so the skill fails to load. Skills also load in Devin and Antigravity, which don't document Claude Code's `$ARGUMENTS`, `${CLAUDE_SKILL_DIR}` or `` !`…` `` injection: if you use them, say in prose what to do when they arrive unexpanded.
 4. Validate and test:

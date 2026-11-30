@@ -6,8 +6,8 @@ Put risky changes behind [Unleash](https://www.getunleash.io) feature flags, rol
 
 | Skill | Invoke | What it does |
 |---|---|---|
-| `featureops` | `/featureops` | Decides whether a change needs a flag, finds an existing flag before creating one, wraps code behind it, plans progressive rollouts, removes flags from the code, and audits stale flags. Starts on its own when you talk about feature flags, rollouts or kill switches. |
-| `migrate-gitlab-flags` | `/migrate-gitlab-flags <app-dir>` | Migrates a codebase from GitLab Feature Flags to Unleash: inventory, provisioning, SDK rewrite and behavior-parity checks. Runs only when you invoke it. |
+| `featureops` | `/unleash:featureops` | Decides whether a change needs a flag, finds an existing flag before creating one, wraps code behind it, plans progressive rollouts, removes flags from the code, and audits stale flags. Starts on its own when you talk about feature flags, rollouts or kill switches. |
+| `migrate-gitlab-flags` | `/unleash:migrate-gitlab-flags <app-dir>` | Migrates a codebase from GitLab Feature Flags to Unleash: inventory, provisioning, SDK rewrite and behavior-parity checks. Runs only when you invoke it. |
 
 The plugin also registers the local Unleash MCP server as `unleash_mcp`.
 

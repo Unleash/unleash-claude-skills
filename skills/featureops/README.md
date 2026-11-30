@@ -23,7 +23,7 @@ Install it with the plugin (`/plugin install unleash@unleash-marketplace`) or st
 
 ## Use it
 
-The skill activates automatically when you talk about feature flags, rollouts, kill-switches, experiments, or Unleash — or invoke it directly with `/unleash:featureops` (`/featureops` in Antigravity). Typical prompts:
+The skill activates automatically when you talk about feature flags, rollouts, kill-switches, experiments, or Unleash — or invoke it directly with `/unleash:featureops`. Typical prompts:
 
 - *"Should this checkout change be behind a feature flag?"*
 - *"Create a release flag for the new search ranking and wrap the endpoint."*
