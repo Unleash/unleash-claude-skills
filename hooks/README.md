@@ -29,6 +29,10 @@ Then activate it one of two ways:
 
 Reload with `/reload-plugins` (plugin hooks) or restart Claude Code (settings hooks), then confirm the hook appears in `/hooks`.
 
+## Antigravity
+
+This example is for Claude Code only. Antigravity loads plugin hooks from a `hooks.json` at the plugin root, in its own format, and its `PostToolUse` hooks can log or audit a tool call but not add a reminder for the agent. The Antigravity plugin therefore ships no hooks.
+
 ## Cost note
 
 `PostToolUse` hooks fire on *every* matching edit. Keep the `if` glob narrow (`Edit(src/payments/checkout/**)` beats `Edit(src/**)`) and consider excluding test files. This example uses a lightweight `command` handler that only prints a reminder; if you switch to a `prompt` or `agent` handler, each fire runs an LLM turn and costs more.

@@ -1,7 +1,7 @@
 {
   "name": "unleash",
   "displayName": "Unleash",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Put risky changes behind Unleash flags, roll them out gradually, and remove stale flags from your code",
   "shortDescription": "Feature flags and progressive rollouts",
   "setup": {

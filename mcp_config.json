@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "mcp": {
+      "command": "npx",
+      "args": ["-y", "@unleash/mcp@^0.6.0"],
+      "env": {
+        "UNLEASH_BASE_URL": "${UNLEASH_BASE_URL}",
+        "UNLEASH_PAT": "${UNLEASH_PAT}"
+      },
+      "variables": [
+        {
+          "name": "UNLEASH_BASE_URL",
+          "title": "Unleash URL",
+          "description": "The root URL of your Unleash instance, without /api. For example, https://your-instance.getunleash.io."
+        },
+        {
+          "name": "UNLEASH_PAT",
+          "title": "Unleash personal access token",
+          "description": "A personal access token that can create and manage flags. Create one from your profile in Unleash.",
+          "link": "https://docs.getunleash.io/concepts/api-tokens-and-client-keys#personal-access-tokens"
+        }
+      ]
+    }
+  }
+}

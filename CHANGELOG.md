@@ -1,6 +1,19 @@
 # Changelog
 
-All notable changes to the `unleash` plugin. Versions follow [Semantic Versioning](https://semver.org); `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`) and `.devin-plugin/plugin.json` are kept in sync.
+All notable changes to the `unleash` plugin. Versions follow [Semantic Versioning](https://semver.org); `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`), `.devin-plugin/plugin.json` and `.antigravity-plugin/plugin.json` are kept in sync.
+
+## 2.2.0
+
+### Added
+
+- Google Antigravity support. `.antigravity-plugin/plugin.json` makes this repository an Antigravity plugin for the Antigravity App, CLI and IDE, and supplies the Antigravity Marketplace card: description, starter prompts and a logo with the transparent margin Antigravity asks for (`assets/logo-padded.png`). Antigravity loads both skills from `skills/` as `/unleash:featureops` and `/unleash:migrate-gitlab-flags`, the same commands as in Claude Code and Devin.
+- `mcp_config.json`: the local MCP server for Antigravity, which names it `unleash_mcp`. It declares `UNLEASH_BASE_URL` and `UNLEASH_PAT` as variables, so the plugin installs turned off and Antigravity asks for both values when you turn it on. Claude Code and Devin don't read this file, and Antigravity doesn't read `.mcp.json`.
+- `.antigravity-plugin/README.md`: the plugin page Antigravity shows, with setup steps and allow rules for the read-only tools.
+- README: a "Use with Antigravity" section covering install, credentials and tool approvals.
+
+### Changed
+
+- Skill text names the Antigravity server (`unleash_mcp`) and `agy plugin list` next to the Claude Code and Devin equivalents, and says that Antigravity pre-approves no tools.
 
 ## 2.1.0
 

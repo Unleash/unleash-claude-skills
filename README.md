@@ -4,7 +4,7 @@ A Claude Code **plugin** that brings [Unleash](https://www.getunleash.io) featur
 
 Skills work out of the box. Some — like [`featureops`](skills/featureops/) — also ship as **customizable templates** you fork and adapt to your team's conventions; each skill's README says whether and how.
 
-The same plugin also installs in Devin: see [Use with Devin](#use-with-devin).
+The same plugin also installs in Devin and Google Antigravity: see [Use with Devin](#use-with-devin) and [Use with Antigravity](#use-with-antigravity).
 
 ## Skills
 
@@ -56,7 +56,7 @@ Installs the whole `unleash` plugin (every skill) and registers the **local** MC
 
 Then set the environment variables in [Connect the local server](#connect-the-local-server) and restart Claude Code or run `/reload-plugins`.
 
-> **Server version:** the bundled config runs `@unleash/mcp@^0.6.0` via `npx`, so you get 0.6.x patch releases automatically but not a new minor version, which may change the tools. The skills call its tools (`search`, `inspect`, `release`, `manage_flag`, and so on), so if you change the range in `.mcp.json` (or `.devin-plugin/plugin.json` for Devin), check that the server still provides them.
+> **Server version:** the bundled config runs `@unleash/mcp@^0.6.0` via `npx`, so you get 0.6.x patch releases automatically but not a new minor version, which may change the tools. The skills call its tools (`search`, `inspect`, `release`, `manage_flag`, and so on), so if you change the range in `.mcp.json` (or `.devin-plugin/plugin.json` for Devin, `mcp_config.json` for Antigravity), check that the server still provides them.
 
 #### Option B — Install a single skill standalone (either server)
 
@@ -166,9 +166,50 @@ Run `devin mcp list` to check that `unleash` is listed, then ask Devin to *"list
 
 The Devin CLI also imports MCP servers from Claude Code and Cursor configs, so a server you registered there as `unleash` has the same name as the plugin's. If `devin mcp list` shows an `unleash` entry whose source isn't the plugin, remove the duplicate, or turn off that import with `read_config_from` in `~/.config/devin/config.json`.
 
+## Use with Antigravity
+
+[Google Antigravity](https://antigravity.google) installs this repository as a plugin too. It reads [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json), loads both skills (`/unleash:featureops` and `/unleash:migrate-gitlab-flags`), and registers the **local** MCP server from [`mcp_config.json`](mcp_config.json) under the name `unleash_mcp`. Antigravity doesn't load `.mcp.json`. The Antigravity App, the Antigravity CLI and the Antigravity IDE share installed plugins, so one install covers all three.
+
+The server runs through `npx` and needs Node.js 24 or later on your machine.
+
+### Install and connect
+
+```bash
+agy plugin install https://github.com/Unleash/unleash-claude-skills
+```
+
+The plugin installs turned off, because its server needs two values. Turn it on in the app under **Customizations → Installed**, or in the CLI with `/plugin`: open **Installed** and press Space on **unleash**. Antigravity then asks for:
+
+- **Unleash URL** (`UNLEASH_BASE_URL`): your instance's root URL, without `/api`.
+- **Unleash personal access token** (`UNLEASH_PAT`): a token that can create and manage flags.
+
+Run `agy plugin list` to check that `unleash` is enabled, then ask *"list my Unleash projects"*.
+
+Install the plugin this way rather than with `agy plugin import claude`, which copies the Claude Code version of the plugin without the setup dialog. If you registered an Unleash server yourself in `~/.gemini/config/mcp_config.json`, remove it, so the agent sees one set of Unleash tools.
+
+### Allow the read-only tools
+
+Antigravity asks before each MCP tool call, and a plugin can't pre-approve tools, so `allowed-tools` in the skills has no effect there. To stop the prompts for the read-only Unleash tools, add allow rules: in the app under **Settings → Global Permissions**, or in the CLI with `/permissions` or in `~/.gemini/antigravity-cli/settings.json`:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "mcp(unleash_mcp/search)",
+      "mcp(unleash_mcp/inspect)",
+      "mcp(unleash_mcp/evaluate)",
+      "mcp(unleash_mcp/audit)",
+      "mcp(unleash_mcp/docs)"
+    ]
+  }
+}
+```
+
+Don't allow the write tools (`release`, `kill_switch`, `experiment`, `manage_flag`, `configure`).
+
 ## Using the skills
 
-Once installed, a skill activates automatically when relevant, or you invoke it directly as `/unleash:<skill>`. Read-only MCP tools are pre-approved while a skill is active; write operations always prompt for confirmation.
+Once installed, a skill activates automatically when relevant, or you invoke it directly as `/unleash:<skill>`. In Claude Code and Devin, read-only MCP tools are pre-approved while a skill is active; in Antigravity, add the allow rules in [Allow the read-only tools](#allow-the-read-only-tools). Write operations always prompt for confirmation.
 
 Each skill documents its own workflow, prompts, and customization in its README:
 
@@ -179,14 +220,16 @@ Each skill documents its own workflow, prompts, and customization in its README:
 
 The plugin auto-discovers every skill under `skills/` (the marketplace entry scans `./skills/`), so adding one needs no manifest edits:
 
-1. Create `skills/<name>/SKILL.md` with frontmatter `name: <name>` — it becomes `/unleash:<name>`. (Names can't contain "claude"/"anthropic".)
+1. Create `skills/<name>/SKILL.md` with frontmatter `name: <name>` — it becomes `/unleash:<name>`. The `name` must match the folder name, and Antigravity's validator warns about a `SKILL.md` body over 24 KB. (Names can't contain "claude"/"anthropic".)
 2. Add any `references/*.md` files and, for human docs, a `skills/<name>/README.md` (use `skills/featureops/` as the template).
-3. Pre-approve read-only MCP tools in the skill's `allowed-tools` using **both** prefixes — `mcp__unleash__<tool>` (standalone installs and the Devin plugin) and `mcp__plugin_unleash_mcp__<tool>` (the Claude Code plugin). Never pre-approve write tools. Also add `Read(/${CLAUDE_SKILL_DIR}/**)` so the skill can read its own references without a prompt; the leading `/` makes the rule absolute. Don't inline files from `${CLAUDE_SKILL_DIR}` with `` !`cat …` ``: Claude Code only lets an injected `cat` read the session's working directories, and an installed plugin sits outside them, so the skill fails to load. Skills also load in Devin, which doesn't document Claude Code's `$ARGUMENTS`, `${CLAUDE_SKILL_DIR}` or `` !`…` `` injection: if you use them, say in prose what to do when they arrive unexpanded.
+3. Pre-approve read-only MCP tools in the skill's `allowed-tools` using **both** prefixes — `mcp__unleash__<tool>` (standalone installs and the Devin plugin) and `mcp__plugin_unleash_mcp__<tool>` (the Claude Code plugin). Never pre-approve write tools. Also add `Read(/${CLAUDE_SKILL_DIR}/**)` so the skill can read its own references without a prompt; the leading `/` makes the rule absolute. Don't inline files from `${CLAUDE_SKILL_DIR}` with `` !`cat …` ``: Claude Code only lets an injected `cat` read the session's working directories, and an installed plugin sits outside them, so the skill fails to load. Skills also load in Devin and Antigravity, which don't document Claude Code's `$ARGUMENTS`, `${CLAUDE_SKILL_DIR}` or `` !`…` `` injection: if you use them, say in prose what to do when they arrive unexpanded.
 4. Validate and test:
    ```bash
    claude plugin validate .
    claude --plugin-dir .
+   agy plugin validate .
    ```
+   `agy plugin validate` warns that `.mcp.json` is never loaded. That file is for Claude Code, so the warning is expected; don't pass `--strict`.
 5. Add a row to the [Skills](#skills) table above.
 
 ## Repository layout
@@ -194,18 +237,22 @@ The plugin auto-discovers every skill under `skills/` (the marketplace entry sca
 | Path | Purpose |
 |---|---|
 | `skills/<name>/` | One directory per skill: `SKILL.md`, `references/`, `README.md`, and optionally `scripts/` and `evals/`. |
-| `.mcp.json` | Bundled Unleash MCP server config for Claude Code (local stdio via `npx`), server key `mcp`. Auto-registered on plugin install. The key is deliberate: it produces the plugin tool prefix `mcp__plugin_unleash_mcp__*` that every skill's `allowed-tools` pre-approves — renaming it silently disables those pre-approvals. Devin doesn't load it. |
+| `.mcp.json` | Bundled Unleash MCP server config for Claude Code (local stdio via `npx`), server key `mcp`. Auto-registered on plugin install. The key is deliberate: it produces the plugin tool prefix `mcp__plugin_unleash_mcp__*` that every skill's `allowed-tools` pre-approves — renaming it silently disables those pre-approvals. Devin and Antigravity don't load it. |
+| `mcp_config.json` | Bundled Unleash MCP server config for Antigravity (local stdio via `npx`), server key `mcp`, which Antigravity names `unleash_mcp`. It declares `UNLEASH_BASE_URL` and `UNLEASH_PAT` as variables, so Antigravity asks for them when the plugin is turned on. Claude Code and Devin don't load it. |
 | `examples/mcp.remote.json` | Remote HTTP transport alternative. |
 | `hooks/` | Optional, opt-in `PostToolUse` example hook + docs. Not loaded automatically. |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest. |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace manifest (`unleash-marketplace`). |
 | `.devin-plugin/plugin.json` | Devin plugin manifest: the Devin marketplace card (name, descriptions, setup notes, logo) and the `unleash` MCP server, declared inline. |
-| `assets/logo.png` | Logo for the Devin marketplace card. |
+| `.antigravity-plugin/plugin.json` | Antigravity plugin manifest: the Antigravity Marketplace card (name, description, starter prompts, logo). Antigravity loads the skills from `skills/` and the server from `mcp_config.json`. |
+| `.antigravity-plugin/README.md` | The plugin page Antigravity shows before install. |
+| `assets/` | Logos: `logo.png` for the Devin marketplace card, and `logo-padded.png`, the same logo with the transparent margin Antigravity asks for. |
 
 ## Compatibility
 
 - **Claude Code** — primary target. Install as a plugin (auto-registers MCP + optional hooks) or copy individual skills (configure MCP manually).
 - **Devin** — Devin Cloud, the Devin CLI and Devin Desktop install the plugin from the Devin marketplace or this repository, and it registers the local MCP server. See [Use with Devin](#use-with-devin).
+- **Google Antigravity** — the Antigravity App, CLI and IDE install the plugin from this repository, and it registers the local MCP server after you enter your credentials. See [Use with Antigravity](#use-with-antigravity).
 - **Portability** — each `SKILL.md` follows the [Agent Skills](https://agentskills.io) open standard, so a skill folder is portable to other Agent Skills surfaces. MCP-driven features need a runtime with network + MCP support; skills degrade to written guidance where those aren't available.
 - **Local stdio transport** — works against any Unleash Cloud or self-hosted instance with API access.
 - **Remote HTTP transport** — requires the instance admin to enable remote MCP and your IDP to permit OAuth 2.0 DCR. See `examples/README.md`.
@@ -213,8 +260,8 @@ The plugin auto-discovers every skill under `skills/` (the marketplace entry sca
 ## Security & permissions
 
 - **Bundled software:** the only external software this plugin configures is the [Unleash MCP server](https://github.com/Unleash/unleash-mcp) ([`@unleash/mcp`](https://www.npmjs.com/package/@unleash/mcp), Apache-2.0, maintained by Unleash). No other binaries or network calls are added. Review the source before installing.
-- **Credentials:** the local server authenticates with an Unleash **personal access token** you provide in `UNLEASH_PAT`. The remote server uses a browser login that issues a 24-hour token. In Devin Cloud, the token is saved on your plugin installation when you connect the server. Nothing is committed to the repo, and no credentials are bundled.
-- **Tool approvals:** only **read-only** tools are pre-approved (`search`, `inspect`, `evaluate`, `audit`, `docs`, as each skill lists them). Every **write** tool (`release`, `kill_switch`, `experiment`, `manage_flag`, `configure`) always prompts for explicit confirmation.
+- **Credentials:** the local server authenticates with an Unleash **personal access token** you provide in `UNLEASH_PAT`. The remote server uses a browser login that issues a 24-hour token. In Devin Cloud, the token is saved on your plugin installation when you connect the server. In Antigravity, you enter it in the plugin's setup dialog. Nothing is committed to the repo, and no credentials are bundled.
+- **Tool approvals:** in Claude Code and Devin, only **read-only** tools are pre-approved (`search`, `inspect`, `evaluate`, `audit`, `docs`, as each skill lists them). Antigravity pre-approves nothing; you choose which tools to allow. Every **write** tool (`release`, `kill_switch`, `experiment`, `manage_flag`, `configure`) always prompts for explicit confirmation.
 - **Scope of writes:** writes go only to the Unleash instance your token authorizes, at the permission level that token grants.
 
 ## License and policies

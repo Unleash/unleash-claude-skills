@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "unleash",
+  "displayName": "Unleash",
+  "version": "2.2.0",
+  "description": "Put risky changes behind Unleash feature flags, roll them out gradually, remove stale flags from your code, and migrate flags from GitLab.",
+  "logo": "assets/logo-padded.png",
+  "suggestedPrompts": [
+    "Does the change on this branch need a feature flag?",
+    "Plan a gradual rollout for one of my Unleash flags",
+    "Find stale feature flags we can remove from this codebase"
+  ],
+  "author": {
+    "name": "Unleash",
+    "email": "support@getunleash.io",
+    "url": "https://www.getunleash.io"
+  },
+  "homepage": "https://www.getunleash.io",
+  "repository": "https://github.com/Unleash/unleash-claude-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "feature flags",
+    "feature management",
+    "feature toggles",
+    "progressive delivery",
+    "rollout",
+    "kill switch",
+    "featureops",
+    "unleash"
+  ]
+}
